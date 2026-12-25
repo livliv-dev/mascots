@@ -3,6 +3,52 @@ const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
 const delta=(a,b)=>((a-b+540)%360)-180;
 const unit=x=>clamp(Number.isFinite(x)?x:0,0,1);
 const curve=(v,min,max)=>{const x=clamp((v-min)/(max-min),0,1);return x*x*(3-2*x);};
+const dead=(v,threshold)=>Math.sign(v)*Math.max(0,Math.abs(v)-threshold);
+const median=values=>{const n=values.slice().sort((a,b)=>a-b);return n.length?n[Math.floor(n.length/2)]:0;};
+const openScore=(samples,key)=>{
+ const values=samples.map(x=>x[key]).filter(x=>Number.isFinite(x)&&x<.4);
+ return clamp(median(values),0,.34);
+};
+export function calibrateFace(samples){
+ const front=samples.filter(x=>x&&Number.isFinite(x.yaw)&&Number.isFinite(x.pitch));
+ if(!front.length)return null;
+ const eyes=front.filter(x=>x.rawBlinkL<.40&&x.rawBlinkR<.40);
+ return {
+  yaw:median(front.map(x=>x.yaw)),pitch:median(front.map(x=>x.pitch)),
+  eyeX:clamp(median(eyes.map(x=>x.eyeX)),-.27,.27),
+  eyeY:clamp(median(eyes.map(x=>x.eyeY)),-.27,.27),
+  restL:openScore(front,'rawBlinkL'),restR:openScore(front,'rawBlinkR')
+ };
+}
+export function createFaceTuner(){
+ let blinkL=false,blinkR=false;
+ const eye=(value,rest,closed)=>{
+  const start=clamp(rest+.105,.21,.43);
+  const full=clamp(start+.39,.64,.82);
+  const enter=clamp(start+.075,.34,.53),leave=start;
+  const latched=closed?value>leave:value>=enter;
+  return [latched,latched?curve(value,start,full):0];
+ };
+ return {
+  reset(){blinkL=blinkR=false;},
+  tune(raw,base){
+   const yaw=Math.abs(delta(raw.yaw,base.yaw));
+   const turnNoise=curve(yaw,14,32);
+   let l,r;
+   [blinkL,l]=eye(raw.rawBlinkL,base.restL,blinkL);
+   [blinkR,r]=eye(raw.rawBlinkR,base.restR,blinkR);
+   // When far off-axis, an obscured eye can look closed to the detector.
+   // Taper only unilateral closes; genuine bilateral blinks still read.
+   const mismatch=Math.abs(l-r);
+   if(l>r)l-=mismatch*turnNoise*.60;else r-=mismatch*turnNoise*.60;
+   const gazeGain=(1-.62*turnNoise)*(1-.8*Math.max(l,r));
+   return {...raw,blinkL:l,blinkR:r,
+    gazeX:clamp(dead(raw.eyeX-base.eyeX,.09)*1.17,-.47,.47)*gazeGain,
+    gazeY:clamp(dead(raw.eyeY-base.eyeY,.12)*.98,-.38,.38)*gazeGain,
+    mouth:raw.mouth};
+  }
+ };
+}
 export const neutralFace=Object.freeze({blinkL:0,blinkR:0,gazeX:0,gazeY:0,mouth:0});
 export function readPose(m,categories=[],landmarks=[]){
  if(!m||m.length<11||![m[2],m[6],m[10]].every(Number.isFinite))return null;
@@ -17,12 +63,12 @@ export function readPose(m,categories=[],landmarks=[]){
   yaw:-deg(Math.atan2(-m[2],Math.hypot(m[6],m[10]))),
   pitch:-deg(Math.atan2(m[6],m[10])),
   // Mirrored image: the user's right eyelid moves the model's left eyelid.
-  blinkL:curve(get('eyeBlinkRight'),.15,.66),
-  blinkR:curve(get('eyeBlinkLeft'),.15,.66),
-  gazeX:clamp((right-left)*2.0,-.85,.85),
+  rawBlinkL:get('eyeBlinkRight'),
+  rawBlinkR:get('eyeBlinkLeft'),
+  eyeX:right-left,
   // Shader/Actor vertical screen coordinates grow down, unlike the public Player parameter.
-  gazeY:clamp((down-up)*1.8,-.78,.78),
-  mouth:clamp(Math.max((get('jawOpen')-.065)*1.9,lips),0,.88)
+  eyeY:down-up,
+  mouth:clamp(Math.max((get('jawOpen')-.078)*1.75,lips*.93),0,.84)
  };
 }
 export function drive(g,pose,base){
@@ -44,7 +90,7 @@ export function smoothFace(current,target,dt){
  for(const k in neutralFace){
   const faster=k==='blinkL'||k==='blinkR';
   const v=target?.[k]??0;
-  const rate=!target?20:faster?(v>out[k]?55:34):k==='mouth'?30:20;
+  const rate=!target?20:faster?(v>out[k]?58:27):k==='mouth'?27:12;
   out[k]+=(v-out[k])*(1-Math.exp(-gap*rate));
  }
  out.weight+=((target?1:0)-out.weight)*(1-Math.exp(-gap*24));
