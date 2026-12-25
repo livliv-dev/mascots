@@ -74,3 +74,10 @@ form p[data-bad] { color: #b3202f }
 @media (prefers-reduced-motion: reduce) { .pair, .open span { transition: none } }
 
 .trybar{max-width:876px;margin:0 auto 12px;position:relative;padding:0 10px;display:grid;grid-template-columns:auto 1fr;gap:7px 18px;align-items:center}.trybar strong{font-size:clamp(17px,3vw,22px);color:#2e2432}.tryactions{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.tryactions button,.tryactions a{font:inherit;line-height:1.25;font-size:13px;border:1px solid #dfd5e1;border-radius:999px;padding:8px 12px;text-decoration:none;color:#2e2432;background:#fffcfd}.tryactions #start-head{background:#2e2432;color:white;border-color:#2e2432}.tryactions button:disabled{opacity:.5}.trybar p{grid-column:1/-1;color:#6b596d;margin:0;font-size:12px}.trybar video:not([hidden]){position:absolute;width:82px;height:60px;object-fit:cover;right:10px;top:65px;z-index:5;border-radius:8px;border:2px solid white;transform:scaleX(-1);pointer-events:none}@media(max-width:620px){.trybar{grid-template-columns:1fr;margin-bottom:8px}.tryactions{justify-content:flex-start}.trybar video:not([hidden]){top:104px}}
+
+.girl[data-state=live] .scene { touch-action: none }
+.nudge { display:flex; gap:6px; grid-column:1/-1 }
+.nudge button { display:grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid #dfd5e1;background:#fffcfd;color:#2e2432;font:600 16px/1 system-ui;cursor:pointer }
+.nudge button:hover,.nudge button:focus-visible { background:#f0e8f2 }
+@media(pointer:coarse){.nudge button{width:44px;height:44px}}
+.trybar video:not([hidden]) { top:100% }

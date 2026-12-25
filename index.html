@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- head -->
-<title>Nana と Koharu、3D で</title>
-<meta name="description" content="LivLiv の看板娘ふたりが 3D になりました。左右に動かすと、振り向きます。">
+<title>Nana &amp; Koharu, brought to life</title>
+<meta name="description" content="Meet Nana and Koharu in a 3D-style preview. Drag in any direction to look around.">
 <link rel="canonical" href="https://livliv-dev.github.io/mascots/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="LivLiv">
-<meta property="og:title" content="Nana と Koharu、3D で"><meta property="og:description" content="LivLiv の看板娘ふたりが 3D になりました。左右に動かすと、振り向きます。">
+<meta property="og:title" content="Nana &amp; Koharu, brought to life"><meta property="og:description" content="Meet Nana and Koharu in a 3D-style preview. Drag in any direction to look around.">
 <meta property="og:url" content="https://livliv-dev.github.io/mascots/"><meta property="og:image" content="https://livliv-dev.github.io/mascots/og.jpg?v=55045b06"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /head -->
 <meta name="theme-color" content="#f7f4ef">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="page.css?v=71153bf7">
-<link rel="modulepreload" href="page.js?v=ce06d14f">
+<link rel="stylesheet" href="page.css?v=pose20261225">
+<link rel="modulepreload" href="page.js?v=pose20261225">
 </head>
 <body>
 <header>
@@ -29,6 +29,13 @@
       <button type="button" id="start-head" aria-pressed="false">Enable head tracking</button>
       <button type="button" id="center-head" hidden>Recenter</button>
       <a id="star-player" href="https://github.com/livliv-dev/player" target="_blank" rel="noopener noreferrer">☆ Star Player on GitHub</a>
+    </div>
+    <div class="nudge" role="group" aria-label="Look around">
+      <button type="button" data-move="left" aria-label="Look left">←</button>
+      <button type="button" data-move="up" aria-label="Look up">↑</button>
+      <button type="button" data-move="reset" aria-label="Reset view">↺</button>
+      <button type="button" data-move="down" aria-label="Look down">↓</button>
+      <button type="button" data-move="right" aria-label="Look right">→</button>
     </div>
     <p id="head-status" role="status">Drag to turn the character, or enable your camera.</p>
     <video id="head-preview" playsinline muted hidden></video>
@@ -47,17 +54,10 @@
   </div>
   <div class="words">
     <div class="say"><h1 data-t="head"></h1><p data-t="made"></p></div>
-    <div class="acts">
-      <a class="make" data-t="make" href="https://livliv.ai/"></a>
-      <button class="ask" type="button" data-t="ask" aria-expanded="false" aria-controls="mail"></button>
-    </div>
-    <form id="mail" hidden novalidate>
-      <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required><button type="submit" data-t="send"></button>
-      <p role="status"></p>
-    </form>
+    <!-- LivLiv waitlist link, added only when an official signup destination is verified. -->
   </div>
 </main>
-<script type="module" src="page.js?v=ce06d14f"></script>
-<script type="module" src="head.js?v=1"></script>
+<script type="module" src="page.js?v=pose20261225"></script>
+<script type="module" src="head.js?v=pose20261225"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 import { readPose, drive } from './head-pose.js';
 const labels = {
- en: ['Enable head tracking','Stop head tracking','Recenter','☆ Star Player on GitHub','Drag to turn, or use your camera. Camera frames stay on your device.','Starting camera and face model…','Move into the camera frame.','Head tracking on. Turn or nod.','Camera not available. You can still drag to turn.'],
- ja: ['顔トラッキングをオン','顔トラッキングをオフ','正面を再設定','☆ GitHub でスター','ドラッグで向きを変更。カメラ映像は端末内で処理します。','カメラと顔認識を準備中…','カメラに顔を映してください。','トラッキング中。顔を動かしてみて。','カメラを使えません。ドラッグで操作できます。'],
- zh: ['开启头部追踪','关闭头部追踪','校准正面','☆ 在 GitHub 给 Player 点 Star','拖动可转头，也可开摄像头。画面仅在你的设备上处理。','正在加载摄像头和追踪模型…','请让脸进入画面。','头捕已开启，试着转头或点头。','摄像头不可用，仍可以拖动角色。']
+ en: ['Enable head tracking','Stop head tracking','Recenter','☆ Star Player on GitHub','Drag in any direction, or use your camera. Camera frames stay on your device.','Starting camera and face model…','Move into the camera frame.','Head tracking on. Turn or nod.','Camera not available. You can still drag to look around.'],
+ ja: ['顔トラッキングをオン','顔トラッキングをオフ','正面を再設定','☆ GitHub でスター','上下左右にドラッグで向きを変更。カメラ映像は端末内で処理します。','カメラと顔認識を準備中…','カメラに顔を映してください。','トラッキング中。顔を動かしてみて。','カメラを使えません。ドラッグで操作できます。'],
+ zh: ['开启头部追踪','关闭头部追踪','校准正面','☆ 在 GitHub 给 Player 点 Star','上下左右都可以拖，也可以开启头捕。画面仅在你的设备上处理。','正在加载摄像头和追踪模型…','请让脸进入画面。','头捕已开启，试着转头或点头。','摄像头不可用，仍可以拖动角色。']
 };
 const button=document.querySelector('#start-head'), center=document.querySelector('#center-head'), star=document.querySelector('#star-player'), status=document.querySelector('#head-status'), video=document.querySelector('#head-preview');
 const clamp=(x,l)=>Math.max(-l,Math.min(l,x));
