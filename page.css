@@ -81,3 +81,5 @@ form p[data-bad] { color: #b3202f }
 .nudge button:hover,.nudge button:focus-visible { background:#f0e8f2 }
 @media(pointer:coarse){.nudge button{width:44px;height:44px}}
 .trybar video:not([hidden]) { top:100% }
+
+.launch-note { color: #635568; font-size: clamp(13px, 2vw, 15px); line-height: 1.55; margin: 10px 0 12px; max-width: 44ch }
