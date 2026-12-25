@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- head -->
+<title>Nana と Koharu、3D で</title>
+<meta name="description" content="LivLiv の看板娘ふたりが 3D になりました。左右に動かすと、振り向きます。">
+<link rel="canonical" href="https://livliv-dev.github.io/mascots/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LivLiv">
+<meta property="og:title" content="Nana と Koharu、3D で"><meta property="og:description" content="LivLiv の看板娘ふたりが 3D になりました。左右に動かすと、振り向きます。">
+<meta property="og:url" content="https://livliv-dev.github.io/mascots/"><meta property="og:image" content="https://livliv-dev.github.io/mascots/og.jpg?v=55045b06"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /head -->
+<meta name="theme-color" content="#f7f4ef">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="page.css?v=71153bf7">
+<link rel="modulepreload" href="page.js?v=ce06d14f">
+</head>
+<body>
+<header>
+  <a class="home" href="https://livliv.ai/"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="27 44 430 133" role="img" aria-label="LivLiv"><path d="M101.5 62.5V141.5Q101.5 158.5 115.5 158.5 M145 107.5V158.5 M176.3 107.5L200.5 158.5L224.7 107.5 M257.5 62.5V141.5Q257.5 158.5 271.5 158.5 M303 107.5V158.5 M335.3 107.5L359.5 158.5L383.7 107.5" fill="none" stroke="#16181d" stroke-width="25.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 122.0L49.5 142.1 M60.5 122.0L69.5 142.1 M421.5 122.0L412.5 142.1 M441.5 122.0L432.5 142.1" fill="none" stroke="#ff4d5e" stroke-width="12.5" stroke-linecap="round"/><circle cx="145" cy="67" r="13.5" fill="#ff4d5e"/><rect x="285.5" y="69.0" width="35" height="16" rx="8.0" fill="#ff4d5e"/></svg></a>
+  <nav class="langs"><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh" lang="zh-CN">中文</button></nav>
+</header>
+<main>
+  <section class="trybar" aria-label="Player controls">
+    <strong>Nana × Koharu</strong>
+    <div class="tryactions">
+      <button type="button" id="start-head" aria-pressed="false">Enable head tracking</button>
+      <button type="button" id="center-head" hidden>Recenter</button>
+      <a id="star-player" href="https://github.com/livliv-dev/player" target="_blank" rel="noopener noreferrer">☆ Star Player on GitHub</a>
+    </div>
+    <p id="head-status" role="status">Drag to turn the character, or enable your camera.</p>
+    <video id="head-preview" playsinline muted hidden></video>
+  </section>
+  <div class="pair" data-on="nana">
+    <section class="girl" id="nana" data-state="drawing" aria-label="Nana">
+      <div class="scene" tabindex="0" role="img"><img class="drawing" src="who/nana-fedf32b7/drawing.webp" alt="" draggable="false" fetchpriority="high"></div>
+      <div class="bar"><svg class="name" viewBox="-13 -109 367 122" role="img" aria-label="Nana"><path d="M0 0V-96L62 0V-96M155 -51V0M155 -25.5A25.5 25.5 0 1 1 104 -25.5A25.5 25.5 0 1 1 155 -25.5M197 -51V0M197 -25.5A25.5 25.5 0 0 1 248 -25.5V0M341 -51V0M341 -25.5A25.5 25.5 0 1 1 290 -25.5A25.5 25.5 0 1 1 341 -25.5"/></svg><span class="hint"></span><button class="again" type="button" hidden></button></div>
+      <button class="open" type="button"><span></span></button>
+    </section>
+    <section class="girl" id="koharu" data-state="drawing" aria-label="Koharu">
+      <div class="scene" tabindex="0" role="img"><img class="drawing" src="who/koharu-f4b57f06/drawing.webp" alt="" draggable="false"></div>
+      <div class="bar"><svg class="name" viewBox="-13 -109 505 122" role="img" aria-label="Koharu"><path d="M0 0V-96M56 -96L0 -36M21 -57L58 0M90 -25.5A25.5 25.5 0 1 1 141 -25.5A25.5 25.5 0 1 1 90 -25.5M183 -96V0M183 -25.5A25.5 25.5 0 0 1 234 -25.5V0M327 -51V0M327 -25.5A25.5 25.5 0 1 1 276 -25.5A25.5 25.5 0 1 1 327 -25.5M369 -51V0M369 -25.5A25.5 25.5 0 0 1 396 -51M428 -51V-25.5A25.5 25.5 0 0 0 479 -25.5M479 -51V0"/></svg><span class="hint"></span><button class="again" type="button" hidden></button></div>
+      <button class="open" type="button"><span></span></button>
+    </section>
+  </div>
+  <div class="words">
+    <div class="say"><h1 data-t="head"></h1><p data-t="made"></p></div>
+    <div class="acts">
+      <a class="make" data-t="make" href="https://livliv.ai/"></a>
+      <button class="ask" type="button" data-t="ask" aria-expanded="false" aria-controls="mail"></button>
+    </div>
+    <form id="mail" hidden novalidate>
+      <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required><button type="submit" data-t="send"></button>
+      <p role="status"></p>
+    </form>
+  </div>
+</main>
+<script type="module" src="page.js?v=ce06d14f"></script>
+<script type="module" src="head.js?v=1"></script>
+</body>
+</html>
